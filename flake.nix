@@ -1,9 +1,16 @@
 {
   description = "tree-sitter-ethos — Ethos grammar, WASM parser, and editor checks";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # The language this grammar follows; its fixtures are the parse corpus.
+    ethos-zero = {
+      url = "github:LiGoldragon/ethos-zero/4bf73cae8d4f5a2072c76a11cd2f00aa3fe9f8e3";
+      flake = false;
+    };
+  };
 
-  outputs = { self, nixpkgs }:
+  outputs = { self, nixpkgs, ethos-zero }:
     let
       systems = [
         "x86_64-linux"
@@ -33,7 +40,7 @@
         {
           default = pkgs.stdenv.mkDerivation {
             pname = "tree-sitter-ethos";
-            version = "0.2.0";
+            version = "0.3.0";
             src = ./.;
 
             nativeBuildInputs = [
@@ -52,7 +59,8 @@
               export TREE_SITTER_WASI_SDK_PATH="${wasiSdk}"
               tree-sitter generate
               tree-sitter test
-              find test/fixtures -name '*.ethos' -print0 \
+              find test/fixtures ${ethos-zero}/fixtures ${ethos-zero}/*.ethos \
+                  -name '*.ethos' -print0 \
                 | xargs -0 -n1 tree-sitter parse --quiet \
                 > "$TMPDIR/ethos-fixture-parse.log" 2>&1
               if grep -E 'ERROR|MISSING' "$TMPDIR/ethos-fixture-parse.log"; then

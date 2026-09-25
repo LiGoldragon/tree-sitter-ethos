@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "ethos-zero": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789214302,
+        "narHash": "sha256-5owUeZ+fsdS4gEoYQ/CAJmUYEH1BguWCq59zzK5WTrQ=",
+        "owner": "LiGoldragon",
+        "repo": "ethos-zero",
+        "rev": "4bf73cae8d4f5a2072c76a11cd2f00aa3fe9f8e3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LiGoldragon",
+        "repo": "ethos-zero",
+        "rev": "4bf73cae8d4f5a2072c76a11cd2f00aa3fe9f8e3",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1781074563,
@@ -18,6 +35,7 @@
     },
     "root": {
       "inputs": {
+        "ethos-zero": "ethos-zero",
         "nixpkgs": "nixpkgs"
       }
     }

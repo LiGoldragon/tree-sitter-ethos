@@ -14,24 +14,9 @@
   "Tree-sitter support for Ethos files."
   :group 'languages)
 
-(defface ethos-ts-struct-face
+(defface ethos-ts-declaration-face
   '((t :inherit font-lock-type-face :weight bold :foreground "#4EC9B0"))
-  "Face for Ethos struct declarations."
-  :group 'ethos-ts)
-
-(defface ethos-ts-enum-face
-  '((t :inherit font-lock-type-face :weight bold :foreground "#C586C0"))
-  "Face for Ethos enum declarations."
-  :group 'ethos-ts)
-
-(defface ethos-ts-stream-face
-  '((t :inherit font-lock-type-face :weight bold :foreground "#569CD6"))
-  "Face for Ethos stream declarations."
-  :group 'ethos-ts)
-
-(defface ethos-ts-family-face
-  '((t :inherit font-lock-type-face :weight bold :foreground "#DCDCAA"))
-  "Face for Ethos family declarations."
+  "Face for the head of an Ethos declaration, variant, or kind."
   :group 'ethos-ts)
 
 (defcustom ethos-ts-language-source
@@ -48,58 +33,33 @@
 
    :language 'ethos
    :feature 'literal
-   '((pipe_text) @font-lock-string-face
-     (integer) @font-lock-number-face
-     (table_name) @font-lock-string-face)
+   '((string) @font-lock-string-face
+     (meaning) @font-lock-doc-face)
+
+   :language 'ethos
+   :feature 'root
+   '(((source_file (symbol) @font-lock-keyword-face)
+      (:match "^\\(Library\\|Signal\\|Sema\\|Type\\)$" @font-lock-keyword-face)))
+
+   :language 'ethos
+   :feature 'import
+   '((headed head: (symbol) @font-lock-constant-face
+             separator: (separator ":")))
 
    :language 'ethos
    :feature 'declaration
-   '((namespace_entry
-      name: (name) @ethos-ts-struct-face
-      value: (struct_declaration))
-     (namespace_entry
-      name: (name) @ethos-ts-enum-face
-      value: (enum_declaration))
-     (namespace_entry
-      name: (name) @ethos-ts-stream-face
-      value: (stream_declaration))
-     (namespace_entry
-      name: (name) @ethos-ts-family-face
-      value: (family_declaration))
-     (namespace_entry
-      name: (name) @font-lock-type-face)
-     (field_declaration
-      name: (name) @font-lock-property-name-face))
-
-   :language 'ethos
-   :feature 'variant
-   '((unit_variant name: (variant_name (name) @font-lock-constant-face))
-     (self_tagged_variant name: (variant_name (name) @font-lock-constant-face))
-     (data_variant name: (variant_name (name) @font-lock-constant-face))
-     (streaming_variant
-      name: (variant_name (name) @font-lock-constant-face)
-      relation: (stream_relation_keyword) @font-lock-keyword-face
-      stream: (variant_name (name) @ethos-ts-stream-face)))
-
-   :language 'ethos
-   :feature 'macro
-   '((stream_keyword) @font-lock-function-name-face
-     (family_keyword) @font-lock-function-name-face
-     (relation_keyword) @font-lock-function-name-face
-     (vector_keyword) @font-lock-function-name-face
-     (optional_keyword) @font-lock-function-name-face
-     (scope_keyword) @font-lock-function-name-face
-     (map_keyword) @font-lock-function-name-face
-     (bytes_keyword) @font-lock-function-name-face
-     (stream_field_key) @font-lock-property-name-face
-     (family_field_key) @font-lock-property-name-face
-     (family_key) @font-lock-builtin-face)
+   '(((headed head: (symbol) @font-lock-function-name-face)
+      (:match "^[a-z_]" @font-lock-function-name-face))
+     ((symbol) @font-lock-builtin-face
+      (:match "^\\(String\\|Integer\\|Decimal\\|Boolean\\|Meaning\\|Vector\\|Option\\|Result\\|Self\\)$" @font-lock-builtin-face))
+     ((symbol) @font-lock-constant-face
+      (:match "^[A-Z][A-Z0-9_]+$" @font-lock-constant-face))
+     (headed head: (symbol) @ethos-ts-declaration-face))
 
    :language 'ethos
    :feature 'reference
-   '(((plain_reference name: (name) @font-lock-builtin-face)
-      (:match "^(String\\|Integer\\|Boolean\\|Path)$" @font-lock-builtin-face))
-     (plain_reference name: (name) @font-lock-type-face))))
+   '(((symbol) @font-lock-type-face
+      (:match "^[A-Z]" @font-lock-type-face)))))
 
 (defun ethos-ts-mode-install-language-source ()
   "Register `ethos' in `treesit-language-source-alist'."
@@ -115,9 +75,9 @@
     (treesit-parser-create 'ethos)
     (setq-local treesit-font-lock-settings ethos-ts-mode--font-lock-settings)
     (setq-local treesit-font-lock-feature-list
-                '((comment)
-                  (literal reference)
-                  (macro variant declaration)))
+                '((comment root)
+                  (literal import declaration)
+                  (reference)))
     (treesit-major-mode-setup)))
 
 ;;;###autoload

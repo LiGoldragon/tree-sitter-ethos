@@ -6,68 +6,42 @@
       "highlights": "${workspaceFolder}/queries/highlights.scm",
       "folds": "${workspaceFolder}/queries/folds.scm",
       "semanticTokenTypeMappings": {
+        "keyword": {
+          "targetTokenType": "keyword"
+        },
         "type.definition": {
           "targetTokenType": "type",
           "targetTokenModifiers": ["declaration"]
         },
-        "type.enum.definition": {
-          "targetTokenType": "enum",
-          "targetTokenModifiers": ["declaration"]
-        },
-        "type.stream.definition": {
-          "targetTokenType": "namespace",
-          "targetTokenModifiers": ["declaration"]
-        },
-        "type.family.definition": {
-          "targetTokenType": "namespace",
-          "targetTokenModifiers": ["declaration", "readonly"]
-        },
-        "type.alias.definition": {
-          "targetTokenType": "type",
-          "targetTokenModifiers": ["declaration", "defaultLibrary"]
+        "type": {
+          "targetTokenType": "type"
         },
         "type.builtin": {
           "targetTokenType": "type",
           "targetTokenModifiers": ["defaultLibrary"]
         },
-        "type.stream": {
-          "targetTokenType": "namespace",
+        "constant": {
+          "targetTokenType": "property",
           "targetTokenModifiers": ["readonly"]
         },
-        "constructor": {
-          "targetTokenType": "enumMember"
+        "function": {
+          "targetTokenType": "function"
         },
-        "property.definition": {
-          "targetTokenType": "property",
-          "targetTokenModifiers": ["declaration"]
+        "module": {
+          "targetTokenType": "namespace"
         },
-        "property.builtin": {
-          "targetTokenType": "property",
-          "targetTokenModifiers": ["defaultLibrary"]
-        },
-        "function.macro": {
-          "targetTokenType": "macro"
-        },
-        "keyword.modifier": {
-          "targetTokenType": "keyword",
-          "targetTokenModifiers": ["modification"]
-        },
-        "constant.builtin": {
-          "targetTokenType": "enumMember",
-          "targetTokenModifiers": ["defaultLibrary"]
+        "string": {
+          "targetTokenType": "string"
         },
         "string.special": {
           "targetTokenType": "string",
           "targetTokenModifiers": ["modification"]
         },
-        "number": {
-          "targetTokenType": "number"
-        },
-        "string": {
-          "targetTokenType": "string"
-        },
         "comment": {
           "targetTokenType": "comment"
+        },
+        "punctuation.delimiter": {
+          "targetTokenType": "operator"
         },
         "punctuation.bracket": {
           "targetTokenType": "operator"

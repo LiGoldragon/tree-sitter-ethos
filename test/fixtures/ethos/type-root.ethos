@@ -1,0 +1,6 @@
+; A Type root, as the skills write a return type.
+Type
+SubflowReturn.{ Request Findings Sent Next }
+[ Request.Markdown  Findings.Markdown  Markdown.String
+  Sent.[ Nothing  Direct.{ Vector<FlowId> Grade } ]  FlowId.String  Grade.[ Submitted Transported Presented Read ]
+  Next.[ None  Message.Reason  Act.Reason  Ask.Reason ]  Reason.Markdown ]

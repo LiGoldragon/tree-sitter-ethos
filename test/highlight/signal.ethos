@@ -1,0 +1,19 @@
+Signal
+; <- keyword
+[ std:Clonable.Clone ]
+;  ^ module
+;      ^ type.definition
+[ Lock.LockRequest ]
+; ^ type.definition
+;      ^ type
+[ Locked.Vector<Lock> ]
+;        ^ type.builtin
+[ LockId.Integer
+; ^ type.definition
+;        ^ type.builtin
+  Fillable.[ push!{ [ String ] [ Result<Integer SinkError> ] } ]
+;            ^ function
+  Streamable.{ [] [] [ CAPACITY.Integer ] [] }
+;                      ^ constant
+  Reason.«why I hold it» ]
+;        ^ string

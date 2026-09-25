@@ -1,110 +1,48 @@
-; Comments and literals
-(comment) @comment
-(pipe_text) @string
-(integer) @number
+; Ethos meaning comes from position, so these captures read structure:
+; the root's head, declaration heads, capability heads, import paths.
+; A later pattern overrides an earlier one on the same node.
 
-; Root structure
+((symbol) @type
+  (#match? @type "^[A-Z]"))
+
+; A declaration, variant, or kind head.
+(headed
+  head: (symbol) @type.definition)
+(applied
+  head: (symbol) @type)
+
+; Intrinsic names known without import.
+((symbol) @type.builtin
+  (#any-of? @type.builtin
+    "String" "Integer" "Decimal" "Boolean" "Meaning"
+    "Vector" "Option" "Result" "Self"))
+
+; An associated constant: an upper-case name.
+((symbol) @constant
+  (#match? @constant "^[A-Z][A-Z0-9_]+$"))
+
+; A capability: a lower-case head.
+((headed
+  head: (symbol) @function)
+  (#match? @function "^[a-z_]"))
+
+; An import path segment: `std:clone:Clonable.Clone`.
+(headed
+  head: (symbol) @module
+  separator: (separator ":"))
+
+; The root: Library, Signal, Sema, or Type, at the top of the file.
 (source_file
-  input: (root_enum) @module
-  output: (root_enum) @module
-  namespace: (namespace) @module)
-(imports) @namespace
-(relations) @namespace
+  (symbol) @keyword
+  (#any-of? @keyword "Library" "Signal" "Sema" "Type"))
+(source_file
+  (headed
+    head: (symbol) @keyword)
+  (#any-of? @keyword "Library" "Signal" "Sema" "Type"))
 
-; Declarations by object kind
-(namespace_entry
-  name: (name) @type.definition
-  value: (struct_declaration))
-(namespace_entry
-  name: (name) @type.enum.definition
-  value: (enum_declaration))
-(namespace_entry
-  name: (name) @type.stream.definition
-  value: (stream_declaration))
-(namespace_entry
-  name: (name) @type.family.definition
-  value: (family_declaration))
-(namespace_entry
-  name: (name) @type.alias.definition
-  value: (plain_reference))
-(namespace_entry
-  name: (name) @type.alias.definition
-  value: (vector_reference))
-(namespace_entry
-  name: (name) @type.alias.definition
-  value: (optional_reference))
-(namespace_entry
-  name: (name) @type.alias.definition
-  value: (scope_reference))
-(namespace_entry
-  name: (name) @type.alias.definition
-  value: (map_reference))
-(namespace_entry
-  name: (name) @type.alias.definition
-  value: (bytes_reference))
+(separator) @punctuation.delimiter
+["{" "}" "[" "]" "<" ">"] @punctuation.bracket
 
-; Imports
-(import_entry
-  name: (name) @namespace.definition)
-
-; Struct fields and derived inline markers
-(field_declaration
-  name: (name) @property.definition)
-(derived_member) @type
-(derived_marker) @operator
-
-; Enum and root variants
-(unit_variant
-  name: (variant_name (name) @constructor))
-(self_tagged_variant
-  name: (variant_name (name) @constructor))
-(data_variant
-  name: (variant_name (name) @constructor))
-(streaming_variant
-  name: (variant_name (name) @constructor)
-  relation: (stream_relation_keyword) @keyword.modifier
-  stream: (variant_name (name) @type.stream))
-
-; Metadata macros
-(stream_keyword) @function.macro
-(family_keyword) @function.macro
-(stream_field_key) @property.builtin
-(family_field_key) @property.builtin
-(family_key) @constant.builtin
-
-; Relations
-(relation_keyword) @function.macro
-(relation_path (name) @type)
-
-; Macro-library Ethos source
-(ethos_macro_keyword) @function.macro
-(ethos_macro
-  name: (name) @function.macro
-  position: (name) @keyword)
-(raw_parenthesized) @punctuation.special
-(raw_vector) @punctuation.special
-(raw_map) @punctuation.special
-
-; Type-reference structural macros
-(vector_keyword) @function.macro
-(optional_keyword) @function.macro
-(scope_keyword) @function.macro
-(map_keyword) @function.macro
-(bytes_keyword) @function.macro
-(map_reference_pair) @punctuation.special
-
-; Named references
-(plain_reference name: (name) @type)
-(table_name) @string.special
-
-; Builtin scalar references override generic named references.
-((plain_reference name: (name) @type.builtin)
-  (#any-of? @type.builtin "String" "Integer" "Boolean" "Path"))
-
-; Delimiters
-"(" @punctuation.bracket
-")" @punctuation.bracket
-"[" @punctuation.bracket
-"]" @punctuation.bracket
-"{" @punctuation.bracket
-"}" @punctuation.bracket
+(comment) @comment
+(string) @string
+(meaning) @string.special
