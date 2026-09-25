@@ -1,9 +1,4 @@
-## Protos estate status
+## Status
 
-Stack: incorrect-new
-Status: frozen reference
-Role: editor grammar
-
-No new code is accepted here. Do not add Cargo or Nix dependency edges to this repository.
-
-Existing edges may be observed, never extended.
+Role: editor grammar for Ethos as ethos-zero reads it. The flake pins
+ethos-zero and parses its fixtures; repin it when the language changes.

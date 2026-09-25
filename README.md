@@ -3,15 +3,17 @@
 Tree-sitter grammar and editor highlighting support for authored Ethos
 `.ethos` files.
 
-This grammar is structural-macro-aware: it parses Ethos positions and names
-the typed macro forms that the Ethos toolchain currently lowers from NOTA:
+The grammar reads Ethos as ethos-zero does: a protos structure whose meaning
+comes from position. It names the structural forms and leaves the meaning to
+position, so the sweet form, the canonical form, every root, and the `Type`
+root the skills write all parse.
 
-- root input and output enum vectors
-- namespace struct, enum, alias, stream, and family declarations
-- enum variant signatures, including `opens` and `belongs` stream relations
-- type reference macros: `Vec`, `Vector`, `Optional`, `Option`, `ScopeOf`,
-  `Scope`, `Map`, `KeyValue`, and `Bytes`
-- relation blocks such as `Equivalence`
+- `headed`: a symbol, optional angle constraints, a separator (`.`, `!` or
+  `:`), and a body; `a.b.c` chains to the right
+- `applied`: a symbol with angle constraints and no separator, `Vector<Lock>`
+- `braced`, `bracketed`, `angled`: `{ }`, `[ ]`, `< >`
+- `string` in guillemets and `meaning` in balanced parentheses, both opaque
+- `symbol`, and a `comment` from `;` to the end of the line
 
 ## Local Checks
 
@@ -20,16 +22,11 @@ nix build
 nix flake check
 ```
 
-The parser also accepts raw-core single-map files and
-`SchemaMacro` library source so existing `.ethos` files do not render as a
-wall of errors while edited. `SchemaMacro` is the unchanged spelling of a
-schema-generation construct, not the language name; retaining it keeps this
-terminology train behavior-free.
-
 The flake builds `tree-sitter-ethos.wasm` through a Nix-native WASI toolchain.
 It does not use tree-sitter's downloaded upstream wasi-sdk. The check path
-regenerates the parser, runs tree-sitter corpus/highlight tests, parses the
-valid Ethos fixture set, byte-compiles the Emacs mode, and checks that
+regenerates the parser, runs tree-sitter corpus/highlight tests, parses every
+fixture and self-description of the pinned ethos-zero and `test/fixtures`,
+byte-compiles the Emacs mode, and checks that
 the WASM artifact is a WebAssembly module.
 
 ```sh
@@ -42,6 +39,7 @@ ls -l result/tree-sitter-ethos.wasm
 - `queries/highlights.scm`, `queries/locals.scm`, and `queries/folds.scm` are
   the canonical tree-sitter query files.
 - `editors/emacs/ethos-ts-mode.el` provides an Emacs 29+ tree-sitter major
-  mode with differentiated faces for Ethos object kinds.
+  mode: the root, import paths, capabilities, declaration heads, intrinsics
+  and constants each take their own face.
 - `editors/vscodium/` contains a VSCodium language-registration extension and
   `tree-sitter-vscode` settings for semantic-token highlighting.
