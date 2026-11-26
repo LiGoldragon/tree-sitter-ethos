@@ -7,7 +7,7 @@ Signal
 []
 [ Lock.LockRequest ]
 [ Locked.Lock ]
-[ LockPaths.Vector<LockPath>
+[ LockPaths.⟦ LockPath ⟧
   LockRejection.[ DuplicateName.Lock  PathOverlap.{ Lock Lock } ] ]
 
 ---
@@ -30,10 +30,8 @@ Signal
     (headed
       head: (symbol)
       separator: (separator)
-      body: (applied
-        head: (symbol)
-        constraints: (constraints
-          (symbol))))
+      body: (white_bracketed
+        (symbol)))
     (headed
       head: (symbol)
       separator: (separator)
@@ -132,3 +130,57 @@ Unclosed guillemets
 [ Reason.«open ]
 
 ---
+
+==================
+A vector element under an ordinary generic
+==================
+
+Library
+[]
+[ Rows.⟦ Option<⟦ Row ⟧> ⟧ ]
+[]
+[]
+
+---
+
+(source_file
+  (symbol)
+  (bracketed)
+  (bracketed
+    (headed
+      head: (symbol)
+      separator: (separator)
+      body: (white_bracketed
+        (applied
+          head: (symbol)
+          constraints: (constraints
+            (white_bracketed
+              (symbol)))))))
+  (bracketed)
+  (bracketed))
+
+==================
+A rooted import
+==================
+
+Library
+[ :protos:[ Extent Error ] ]
+[]
+[]
+[]
+
+---
+
+(source_file
+  (symbol)
+  (bracketed
+    (rooted
+      reference: (headed
+        head: (symbol)
+        separator: (separator)
+        body: (bracketed
+          (symbol)
+          (symbol)))))
+  (bracketed)
+  (bracketed)
+  (bracketed))

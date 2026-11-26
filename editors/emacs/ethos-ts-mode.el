@@ -51,7 +51,7 @@
    '(((headed head: (symbol) @font-lock-function-name-face)
       (:match "^[a-z_]" @font-lock-function-name-face))
      ((symbol) @font-lock-builtin-face
-      (:match "^\\(String\\|Integer\\|Decimal\\|Boolean\\|Meaning\\|Vector\\|Option\\|Result\\|Self\\)$" @font-lock-builtin-face))
+      (:match "^\\(String\\|Integer\\|Decimal\\|Boolean\\|Meaning\\|Option\\|Result\\|Self\\)$" @font-lock-builtin-face))
      ((symbol) @font-lock-constant-face
       (:match "^[A-Z][A-Z0-9_]+$" @font-lock-constant-face))
      (headed head: (symbol) @ethos-ts-declaration-face))

@@ -32,11 +32,19 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
         {
           "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "white_bracketed",
           "named": true
         }
       ]
@@ -101,11 +109,19 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
         {
           "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "white_bracketed",
           "named": true
         }
       ]
@@ -144,11 +160,19 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
         {
           "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "white_bracketed",
           "named": true
         }
       ]
@@ -187,11 +211,19 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
         {
           "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "white_bracketed",
           "named": true
         }
       ]
@@ -230,11 +262,19 @@
             "named": true
           },
           {
+            "type": "rooted",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           },
           {
             "type": "symbol",
+            "named": true
+          },
+          {
+            "type": "white_bracketed",
             "named": true
           }
         ]
@@ -265,6 +305,30 @@
         "types": [
           {
             "type": "separator",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "rooted",
+    "named": true,
+    "fields": {
+      "reference": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "applied",
+            "named": true
+          },
+          {
+            "type": "headed",
+            "named": true
+          },
+          {
+            "type": "symbol",
             "named": true
           }
         ]
@@ -310,11 +374,70 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
         {
           "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "white_bracketed",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "white_bracketed",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "angled",
+          "named": true
+        },
+        {
+          "type": "applied",
+          "named": true
+        },
+        {
+          "type": "braced",
+          "named": true
+        },
+        {
+          "type": "bracketed",
+          "named": true
+        },
+        {
+          "type": "headed",
+          "named": true
+        },
+        {
+          "type": "meaning",
+          "named": true
+        },
+        {
+          "type": "rooted",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "white_bracketed",
           "named": true
         }
       ]
@@ -371,6 +494,14 @@
   },
   {
     "type": "}",
+    "named": false
+  },
+  {
+    "type": "⟦",
+    "named": false
+  },
+  {
+    "type": "⟧",
     "named": false
   }
 ]

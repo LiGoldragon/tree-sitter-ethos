@@ -15,7 +15,7 @@
 ((symbol) @type.builtin
   (#any-of? @type.builtin
     "String" "Integer" "Decimal" "Boolean" "Meaning"
-    "Vector" "Option" "Result" "Self"))
+    "Option" "Result" "Self"))
 
 ; An associated constant: an upper-case name.
 ((symbol) @constant
@@ -41,7 +41,8 @@
   (#any-of? @keyword "Library" "Signal" "Sema" "Type"))
 
 (separator) @punctuation.delimiter
-["{" "}" "[" "]" "<" ">"] @punctuation.bracket
+(rooted ":" @punctuation.delimiter)
+["{" "}" "[" "]" "⟦" "⟧" "<" ">"] @punctuation.bracket
 
 (comment) @comment
 (string) @string

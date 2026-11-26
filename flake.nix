@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # The language this grammar follows; its fixtures are the parse corpus.
     ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/4bf73cae8d4f5a2072c76a11cd2f00aa3fe9f8e3";
+      url = "github:LiGoldragon/ethos-zero/eba13730dec18bff0fda1ce3b155e046544fbec8";
       flake = false;
     };
   };

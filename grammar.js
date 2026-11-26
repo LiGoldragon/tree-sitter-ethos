@@ -23,8 +23,10 @@ module.exports = grammar({
     _node: $ => choice(
       $.headed,
       $.applied,
+      $.rooted,
       $.braced,
       $.bracketed,
+      $.white_bracketed,
       $.angled,
       $.string,
       $.meaning,
@@ -41,17 +43,19 @@ module.exports = grammar({
       field("head", $.symbol),
       field("constraints", $.constraints),
     ),
+    rooted: $ => seq(":", field("reference", choice($.headed, $.applied, $.symbol))),
     constraints: $ => seq(token.immediate("<"), repeat($._node), ">"),
     separator: $ => choice(token.immediate("."), token.immediate("!"), token.immediate(":")),
 
     braced: $ => seq("{", repeat($._node), "}"),
     bracketed: $ => seq("[", repeat($._node), "]"),
+    white_bracketed: $ => seq("⟦", repeat($._node), "⟧"),
     angled: $ => seq("<", repeat($._node), ">"),
 
     string: $ => token(seq("«", repeat(choice(/[^\\»]/, /\\./)), "»")),
     meaning: $ => token(parenthesized(parenthesized(parenthesized()))),
 
-    symbol: $ => /[^\s{}\[\]<>«»();.!:]+/,
+    symbol: $ => /[^\s{}⟦⟧\[\]<>«»();.!:]+/,
     comment: $ => token(seq(";", /[^\n]*/)),
   },
 });

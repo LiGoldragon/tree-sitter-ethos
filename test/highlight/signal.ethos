@@ -6,8 +6,9 @@ Signal
 [ Lock.LockRequest ]
 ; ^ type.definition
 ;      ^ type
-[ Locked.Vector<Lock> ]
-;        ^ type.builtin
+[ Locked.⟦ Lock ⟧ ]
+;        ^ punctuation.bracket
+;          ^ type
 [ LockId.Integer
 ; ^ type.definition
 ;        ^ type.builtin

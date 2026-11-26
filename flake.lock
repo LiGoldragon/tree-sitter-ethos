@@ -3,17 +3,17 @@
     "ethos-zero": {
       "flake": false,
       "locked": {
-        "lastModified": 1789214302,
-        "narHash": "sha256-5owUeZ+fsdS4gEoYQ/CAJmUYEH1BguWCq59zzK5WTrQ=",
+        "lastModified": 1795717061,
+        "narHash": "sha256-Nc6/i59MKqcG5oEBaXbEH3vvdVu+wSLXHlm6rInsLC4=",
         "owner": "LiGoldragon",
         "repo": "ethos-zero",
-        "rev": "4bf73cae8d4f5a2072c76a11cd2f00aa3fe9f8e3",
+        "rev": "eba13730dec18bff0fda1ce3b155e046544fbec8",
         "type": "github"
       },
       "original": {
         "owner": "LiGoldragon",
         "repo": "ethos-zero",
-        "rev": "4bf73cae8d4f5a2072c76a11cd2f00aa3fe9f8e3",
+        "rev": "eba13730dec18bff0fda1ce3b155e046544fbec8",
         "type": "github"
       }
     },

@@ -10,7 +10,9 @@ root the skills write all parse.
 
 - `headed`: a symbol, optional angle constraints, a separator (`.`, `!` or
   `:`), and a body; `a.b.c` chains to the right
-- `applied`: a symbol with angle constraints and no separator, `Vector<Lock>`
+- `white_bracketed`: the enclosure of a vector type, `⟦ Lock ⟧`. Ethos itself checks that it contains exactly one type.
+- `rooted`: a reference starting at an explicit source, `:protos:Error`.
+- `applied`: a symbol with angle constraints and no separator, `Option<Lock>`
 - `braced`, `bracketed`, `angled`: `{ }`, `[ ]`, `< >`
 - `string` in guillemets and `meaning` in balanced parentheses, both opaque
 - `symbol`, and a `comment` from `;` to the end of the line
